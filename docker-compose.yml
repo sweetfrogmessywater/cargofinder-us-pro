@@ -1,0 +1,14 @@
+services:
+  cargofinder_us:
+    build: .
+    container_name: cargofinder_ai_us
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SERPER_API_KEY=${SERPER_API_KEY:-}
+      - APP_PASSWORD=${APP_PASSWORD:-}
+      - PROXY_URL=${PROXY_URL:-}
